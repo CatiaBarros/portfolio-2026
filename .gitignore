@@ -7,3 +7,9 @@ build/
 vite.config.js.timestamp-*
 vite.config.ts.timestamp-*
 .DS_Store
+
+# acrescentado em 2026-10-30
+.Rproj.user/
+.Rhistory
+.RData
+.Ruserdata
