@@ -10,7 +10,7 @@ export type Award = {
   year: string;
   award: T;            // nome completo do prémio (CV)
   short: string;       // nome curto (cartão do trabalho)
-  prize: T;            // tipo de distinção
+  prize?: T;           // tipo de distinção (opcional)
   category?: T;
   works: AwardWork[];
 };
@@ -47,9 +47,8 @@ export const awards: Award[] = [
   },
   {
     year: '2026',
-    award: { pt: '27.º European Newspaper Award', en: '27th European Newspaper Award' },
+    award: { pt: 'European Newspaper Award', en: 'European Newspaper Award' },
     short: 'European Newspaper Award',
-    prize: { pt: 'Award of Excellence', en: 'Award of Excellence' },
     works: [
       { slug: 'retrato-portugal', title: { pt: 'Trace o retrato do país', en: "Draw the country's portrait" }, url: 'https://multimedia.expresso.pt/retratoportugal2025/' },
       { slug: 'antes-depois-pandemia', title: { pt: 'Como a pandemia marcou o país', en: 'How the pandemic marked the country' }, url: 'https://multimedia.expresso.pt/antesedepoispandemia/' },

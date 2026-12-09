@@ -58,7 +58,7 @@
           const lines = awards.map(a => {
             const ll = l === 'en' ? 'en' : 'pt';
             const works = a.works.map(w => `[${w.title[ll]}](${w.url})`).join(ll === 'pt' ? ' e ' : ' and ');
-            return `→ ${a.short} (${a.prize[ll]}): ${works}`;
+            return `→ ${a.short}${a.prize ? ` (${a.prize[ll]})` : ''}: ${works}`;
           }).join('\n');
           return l === 'pt'
             ? `Trabalhos em que participei e que foram distinguidos:\n${lines}`
@@ -251,8 +251,12 @@
             <div class="cv-entry">
               <span class="cv-period mono">{a.year}</span>
               <div>
-                <p class="cv-entry-role">{a.category ? `${a.prize[ll]}, ${a.category[ll]}` : a.prize[ll]}</p>
-                <p class="cv-entry-org">{a.award[ll]}</p>
+                {#if a.prize}
+                  <p class="cv-entry-role">{a.category ? `${a.prize[ll]}, ${a.category[ll]}` : a.prize[ll]}</p>
+                  <p class="cv-entry-org">{a.award[ll]}</p>
+                {:else}
+                  <p class="cv-entry-role">{a.award[ll]}</p>
+                {/if}
                 <p class="cv-entry-desc">
                   {#each a.works as w, i}{#if i > 0}<span class="award-sep">&nbsp;·&nbsp;</span>{/if}<a href={w.url} target="_blank" rel="noopener noreferrer" class="inline-link">{w.title[ll]}</a>{/each}
                 </p>
