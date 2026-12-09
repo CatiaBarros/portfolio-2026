@@ -58,7 +58,7 @@
           const lines = awards.map(a => {
             const ll = l === 'en' ? 'en' : 'pt';
             const works = a.works.map(w => `[${w.title[ll]}](${w.url})`).join(ll === 'pt' ? ' e ' : ' and ');
-            return `→ ${a.short}${a.prize ? ` (${a.prize[ll]})` : ''}: ${works}`;
+            return `→ ${a.short[ll]}${a.prize ? ` (${a.prize[ll]})` : ''}: ${works}`;
           }).join('\n');
           return l === 'pt'
             ? `Trabalhos em que participei e que foram distinguidos:\n${lines}`
