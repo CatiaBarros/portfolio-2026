@@ -57,7 +57,7 @@
     </div>
 
     {#each workAwards as a}
-      <p class="row-award mono" title="{a.award}, {a.category[l]}">
+      <p class="row-award mono" title={a.category ? `${a.award[l]}, ${a.category[l]}` : a.award[l]}>
         <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="12" cy="9" r="6"/><path d="M8.5 14 7 22l5-3 5 3-1.5-8"/></svg>
         {a.prize[l]} · {a.short}
       </p>

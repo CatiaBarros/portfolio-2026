@@ -55,9 +55,11 @@
         () => l === 'pt' ? 'Comecei como redatora e editora no ComUM. Em 2020 estagiei na Rádio Renascença. Entrei no Expresso em 2021, primeiro numa colaboração em part-time, depois com um estágio curricular do mestrado. Estou na Multimédia a tempo inteiro desde fevereiro de 2023.' : "I started at ComUM, UMinho's student newspaper. In 2020 I interned at Rádio Renascença. I joined Expresso in 2021, first part-time, then as a curricular intern. I've been full-time at the Multimedia team since February 2023."],
       [['premio', 'premiad', 'distin', 'galardo', 'obciber', 'award', 'prize', 'ganhaste', 'venceste'],
         () => {
-          const lines = awards.map(a => l === 'pt'
-            ? `→ ${a.prize.pt} em ${a.category.pt}, ${a.short}: [${a.work.pt}](${a.url})`
-            : `→ ${a.prize.en}, ${a.category.en}, ${a.short}: [${a.work.en}](${a.url})`).join('\n');
+          const lines = awards.map(a => {
+            const ll = l === 'en' ? 'en' : 'pt';
+            const works = a.works.map(w => `[${w.title[ll]}](${w.url})`).join(ll === 'pt' ? ' e ' : ' and ');
+            return `→ ${a.short} (${a.prize[ll]}): ${works}`;
+          }).join('\n');
           return l === 'pt'
             ? `Trabalhos em que participei e que foram distinguidos:\n${lines}`
             : `Pieces I worked on that received awards:\n${lines}`;
@@ -245,12 +247,15 @@
         <section class="cv-section">
           <h2 class="cv-section-title">{$lang === 'pt' ? 'Prémios' : 'Awards'}</h2>
           {#each awards as a}
+            {@const ll = $lang === 'en' ? 'en' : 'pt'}
             <div class="cv-entry">
               <span class="cv-period mono">{a.year}</span>
               <div>
-                <p class="cv-entry-role">{$lang === 'pt' ? `${a.prize.pt}, ${a.category.pt}` : `${a.prize.en}, ${a.category.en}`}</p>
-                <p class="cv-entry-org">{a.award}</p>
-                <p class="cv-entry-desc"><a href={a.url} target="_blank" rel="noopener noreferrer" class="inline-link">{$lang === 'pt' ? a.work.pt : a.work.en}</a></p>
+                <p class="cv-entry-role">{a.category ? `${a.prize[ll]}, ${a.category[ll]}` : a.prize[ll]}</p>
+                <p class="cv-entry-org">{a.award[ll]}</p>
+                <p class="cv-entry-desc">
+                  {#each a.works as w, i}{#if i > 0}<span class="award-sep">&nbsp;·&nbsp;</span>{/if}<a href={w.url} target="_blank" rel="noopener noreferrer" class="inline-link">{w.title[ll]}</a>{/each}
+                </p>
               </div>
             </div>
           {/each}
@@ -336,5 +341,6 @@
   .skills-grid { display: flex; flex-wrap: wrap; gap: 0.4rem; }
   .skill-tag { font-size: 0.78rem; color: var(--text-2); background: var(--bg-2); padding: 0.3em 0.7em; border: 1px solid var(--border); }
   .cv-pub-text { font-size: 0.95rem; color: var(--text-2); }
+  .award-sep { color: var(--text-3); }
   .inline-link { color: var(--green); font-weight: 500; text-decoration: underline; text-underline-offset: 3px; }
 </style>

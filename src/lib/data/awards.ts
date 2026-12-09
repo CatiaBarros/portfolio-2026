@@ -1,39 +1,61 @@
 // Prémios e distinções. Uma entrada por prémio.
-// `slug` liga o prémio ao trabalho na folha de trabalhos (coluna slug):
-// se o slug existir na folha, o cartão do trabalho mostra o prémio.
+// Cada trabalho premiado liga-se à folha de trabalhos pelo `slug` (coluna slug):
+// se o slug existir na folha, o cartão desse trabalho mostra o prémio.
+
+type T = { pt: string; en: string };
+
+export type AwardWork = { slug: string; title: T; url: string };
 
 export type Award = {
-  slug: string;
   year: string;
-  award: string;                     // nome do prémio
-  short: string;                     // nome curto, para o cartão do trabalho
-  prize: { pt: string; en: string }; // tipo de distinção
-  category: { pt: string; en: string };
-  work: { pt: string; en: string };  // título do trabalho premiado
-  url: string;
+  award: T;            // nome completo do prémio (CV)
+  short: string;       // nome curto (cartão do trabalho)
+  prize: T;            // tipo de distinção
+  category?: T;
+  works: AwardWork[];
 };
 
 export const awards: Award[] = [
   {
-    slug: 'retrato-concelhos',
     year: '2026',
-    award: 'Prémios de Ciberjornalismo ObCiber 2026',
+    award: { pt: 'Prémios de Ciberjornalismo ObCiber 2026', en: 'ObCiber Cyberjournalism Awards 2026' },
     short: 'ObCiber 2026',
     prize: { pt: 'Prémio do júri', en: 'Jury prize' },
     category: { pt: 'Infografia Digital', en: 'Digital Infographics' },
-    work: { pt: 'Trace o retrato do seu município', en: "Draw your municipality's portrait" },
-    url: 'https://multimedia.expresso.pt/retratoconcelhosportugal2025/',
+    works: [
+      { slug: 'retrato-concelhos', title: { pt: 'Trace o retrato do seu município', en: "Draw your municipality's portrait" }, url: 'https://multimedia.expresso.pt/retratoconcelhosportugal2025/' },
+    ],
   },
   {
-    slug: 'onde-vive',
     year: '2026',
-    award: 'Prémios de Ciberjornalismo ObCiber 2026',
+    award: { pt: 'Prémios de Ciberjornalismo ObCiber 2026', en: 'ObCiber Cyberjournalism Awards 2026' },
     short: 'ObCiber 2026',
     prize: { pt: 'Prémio do público', en: 'Public choice prize' },
     category: { pt: 'Infografia Digital', en: 'Digital Infographics' },
-    work: { pt: 'Onde vive?', en: 'Where do you live?' },
-    url: 'https://multimedia.expresso.pt/incendiosportugal',
+    works: [
+      { slug: 'onde-vive', title: { pt: 'Onde vive?', en: 'Where do you live?' }, url: 'https://multimedia.expresso.pt/incendiosportugal' },
+    ],
+  },
+  {
+    year: '2026',
+    award: { pt: 'Prémio Jornalismo de Dados SPE 2025', en: 'SPE Data Journalism Award 2025' },
+    short: 'Jornalismo de Dados SPE',
+    prize: { pt: 'Vencedor', en: 'Winner' },
+    works: [
+      { slug: 'portugal-distante', title: { pt: 'Portugal Distante (série)', en: 'Portugal Distante (series)' }, url: 'https://multimedia.expresso.pt/portugaldistanteeducacao' },
+    ],
+  },
+  {
+    year: '2026',
+    award: { pt: '27.º European Newspaper Award', en: '27th European Newspaper Award' },
+    short: 'European Newspaper Award',
+    prize: { pt: 'Award of Excellence', en: 'Award of Excellence' },
+    works: [
+      { slug: 'retrato-portugal', title: { pt: 'Trace o retrato do país', en: "Draw the country's portrait" }, url: 'https://multimedia.expresso.pt/retratoportugal2025/' },
+      { slug: 'antes-depois-pandemia', title: { pt: 'Como a pandemia marcou o país', en: 'How the pandemic marked the country' }, url: 'https://multimedia.expresso.pt/antesedepoispandemia/' },
+    ],
   },
 ];
 
-export const awardsFor = (slug: string) => awards.filter(a => a.slug === slug);
+export const awardsFor = (slug: string) =>
+  awards.filter(a => a.works.some(w => w.slug === slug));
