@@ -1,6 +1,7 @@
 <script lang="ts">
   import { lang } from '../stores/lang';
   import { translateCat } from '../utils/categories';
+  import { awardsFor } from '../data/awards';
 
   export let slug: string;
   export let cover: string;
@@ -18,6 +19,9 @@
   $: cats = category.split(';').map(c => translateCat(c.trim(), $lang)).filter(Boolean);
   $: techs = technologies.split(';').map(t => t.trim()).filter(Boolean);
   $: year = date ? date.slice(0, 4) : '';
+  $: workAwards = awardsFor(slug);
+  let l: 'pt' | 'en' = 'pt';
+  $: l = $lang === 'en' ? 'en' : 'pt';
 
   let imgError = false;
 
@@ -51,6 +55,13 @@
         {/each}
       </div>
     </div>
+
+    {#each workAwards as a}
+      <p class="row-award mono" title="{a.award}, {a.category[l]}">
+        <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="12" cy="9" r="6"/><path d="M8.5 14 7 22l5-3 5 3-1.5-8"/></svg>
+        {a.prize[l]} · {a.short}
+      </p>
+    {/each}
 
     <h3 class="row-title">{title}</h3>
 
@@ -141,6 +152,18 @@
   }
 
   .row-cats { display: flex; gap: 0.3rem; flex-wrap: wrap; }
+
+  .row-award {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    font-size: 0.68rem;
+    color: var(--text-3);
+    letter-spacing: 0.03em;
+    max-width: none;
+  }
+
+  .row-award svg { color: var(--green); flex-shrink: 0; }
 
   .row-title {
     font-family: var(--font-display);

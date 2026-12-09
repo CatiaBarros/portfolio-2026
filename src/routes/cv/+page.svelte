@@ -1,6 +1,7 @@
 <script lang="ts">
   import { t, lang } from '$lib/stores/lang';
   import { onMount, tick } from 'svelte';
+  import { awards } from '$lib/data/awards';
 
   let mode: 'chat' | 'static' = 'chat';
 
@@ -52,6 +53,15 @@
         () => l === 'pt' ? 'Podes encontrar-me em cbarros@expresso.impresa.pt (trabalho) ou catia.s.g.barros@gmail.com (pessoal). Podes também falar comigo no [LinkedIn](https://linkedin.com/in/cátia-barros-8b8247162) ou no [Bluesky](https://bsky.app/profile/catia.pt).' : 'You can reach me at cbarros@expresso.impresa.pt (work) or catia.s.g.barros@gmail.com (personal). You can also find me on [LinkedIn](https://linkedin.com/in/cátia-barros-8b8247162) or [Bluesky](https://bsky.app/profile/catia.pt).'],
       [['percurso', 'carreira', 'experiencia', 'career', 'experience', 'historico', 'history', 'cv', 'curriculum', 'passado', 'past', 'ja trabalhou', 'have you worked'],
         () => l === 'pt' ? 'Comecei como redatora e editora no ComUM. Em 2020 estagiei na Rádio Renascença. Entrei no Expresso em 2021, primeiro numa colaboração em part-time, depois com um estágio curricular do mestrado. Estou na Multimédia a tempo inteiro desde fevereiro de 2023.' : "I started at ComUM, UMinho's student newspaper. In 2020 I interned at Rádio Renascença. I joined Expresso in 2021, first part-time, then as a curricular intern. I've been full-time at the Multimedia team since February 2023."],
+      [['premio', 'premiad', 'distin', 'galardo', 'obciber', 'award', 'prize', 'ganhaste', 'venceste'],
+        () => {
+          const lines = awards.map(a => l === 'pt'
+            ? `→ ${a.prize.pt} em ${a.category.pt}, ${a.short}: [${a.work.pt}](${a.url})`
+            : `→ ${a.prize.en}, ${a.category.en}, ${a.short}: [${a.work.en}](${a.url})`).join('\n');
+          return l === 'pt'
+            ? `Trabalhos em que participei e que foram distinguidos:\n${lines}`
+            : `Pieces I worked on that received awards:\n${lines}`;
+        }],
       [['fora do trabalho', 'hobbies', 'hobby', 'vida pessoal', 'gosto', 'outside work', 'free time', 'tempo livre', 'interesses', 'interests', 'ballet', 'gata', 'cat', 'fregoli', 'ler', 'reading', 'livros', 'books'],
         () => l === 'pt' ? 'Gosto muito de ler e de ballet — um hobby que comecei em miúda e retomei já adulta. Tenho também uma gata com um nome estranho, a Fregoli.' : "I love reading and ballet — a hobby I started as a child and picked up again as an adult. I also have a cat with a strange name, Fregoli."],
       [['inspira', 'inspiration', 'referencias', 'references', 'admiras', 'admire', 'new york times', 'nyt', 'guardian', 'civio', 'who inspires', 'who do you follow'],
@@ -233,6 +243,19 @@
           {/each}
         </section>
         <section class="cv-section">
+          <h2 class="cv-section-title">{$lang === 'pt' ? 'Prémios' : 'Awards'}</h2>
+          {#each awards as a}
+            <div class="cv-entry">
+              <span class="cv-period mono">{a.year}</span>
+              <div>
+                <p class="cv-entry-role">{$lang === 'pt' ? `${a.prize.pt}, ${a.category.pt}` : `${a.prize.en}, ${a.category.en}`}</p>
+                <p class="cv-entry-org">{a.award}</p>
+                <p class="cv-entry-desc"><a href={a.url} target="_blank" rel="noopener noreferrer" class="inline-link">{$lang === 'pt' ? a.work.pt : a.work.en}</a></p>
+              </div>
+            </div>
+          {/each}
+        </section>
+        <section class="cv-section">
           <h2 class="cv-section-title">{$lang === 'pt' ? 'Formação Complementar' : 'Continuing Education'}</h2>
           <ul class="extra-list">
             {#each $t.cv.extraEducation as item}<li class="extra-item">{item}</li>{/each}
@@ -272,7 +295,7 @@
   .avatar { font-family: var(--font-mono); font-size: 0.65rem; font-weight: 600; color: #fff; background: var(--green); width: 28px; height: 28px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; letter-spacing: 0.02em; }
   .bubble { font-size: 0.9rem; line-height: 1.65; padding: 0.75rem 1rem; background: var(--surface); border: 1px solid var(--border); color: var(--text); max-width: 82%; }
   .bubble.user { background: var(--green); border-color: var(--green); color: #fff; }
-  .bubble :global(a) { color: var(--green); text-decoration: underline; text-underline-offset: 2px; word-break: break-all; }
+  .bubble :global(a) { color: var(--green); text-decoration: underline; text-underline-offset: 2px; overflow-wrap: anywhere; }
   .bubble :global(a:hover) { opacity: 0.8; }
   .thinking { display: flex; align-items: center; gap: 4px; padding: 0.75rem 1rem; min-width: 52px; }
   .think-text { font-size: 0.75rem; color: var(--text-3); margin-right: 2px; }
