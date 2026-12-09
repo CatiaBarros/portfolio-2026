@@ -26,6 +26,12 @@ const CAT_PT: Record<string, string> = {
   política:         'política',
   environment:      'ambiente',
   ambiente:         'ambiente',
+  simulation:       'simulador',
+  simulador:        'simulador',
+  timeline:         'cronologia',
+  cronologia:       'cronologia',
+  gamification:     'gamificação',
+  gamificação:      'gamificação',
 };
 
 const CAT_EN: Record<string, string> = {
@@ -58,6 +64,12 @@ const CAT_EN: Record<string, string> = {
   politics:              'politics',
   ambiente:              'environment',
   environment:           'environment',
+  simulador:             'simulation',
+  simulation:            'simulation',
+  cronologia:            'timeline',
+  timeline:              'timeline',
+  gamificação:           'gamification',
+  gamification:          'gamification',
 };
 
 export function translateCat(cat: string, lang: string): string {
