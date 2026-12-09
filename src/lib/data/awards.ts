@@ -42,7 +42,7 @@ export const awards: Award[] = [
     short: 'Jornalismo de Dados SPE',
     prize: { pt: 'Vencedor', en: 'Winner' },
     works: [
-      { slug: 'portugal-distante', title: { pt: 'Portugal Distante (série)', en: 'Portugal Distante (series)' }, url: 'https://multimedia.expresso.pt/portugaldistanteeducacao' },
+      { slug: 'portugal-distante', title: { pt: 'Portugal Distante (série)', en: 'Portugal Distante (series)' }, url: 'https://expresso.pt/dados/2026-12-08-quanto-tempo-demora-a-chegar-ao-hospital-a-escola-ao-banco-ou-ao-cinema-mais-proximo--veja-aqui-a-serie-portugal-distante-a0410210' },
     ],
   },
   {
